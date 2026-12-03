@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "packId": "docinabox-educational-seed",
+  "version": "0.1.0",
+  "bytes": 15384,
+  "sha256": "9c85e99ecd1c0c68edb6719aeda212e2de8bef84d36bba20dd2669413a30a8c1",
+  "generatedFrom": "src/data/knowledge.json",
+  "reviewStatus": "unreviewed",
+  "signature": null,
+  "trust": "Bundled with application; checksum is not a publisher signature."
+}

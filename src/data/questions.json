@@ -1,0 +1,296 @@
+[
+  {
+    "id": "severe_breathing",
+    "text": "Is the person struggling to breathe right now?",
+    "textAr": "هل يعاني الشخص من صعوبة شديدة في التنفس الآن؟",
+    "shortLabel": "Severe breathing difficulty",
+    "group": "emergency",
+    "explanation": "A positive answer interrupts the demonstration. This checklist does not cover every emergency.",
+    "sourceIds": [
+      "cdc-flu",
+      "aha-first-aid"
+    ]
+  },
+  {
+    "id": "chest_pressure",
+    "text": "Is there ongoing chest pain or pressure?",
+    "textAr": "هل يوجد ألم أو ضغط مستمر في الصدر؟",
+    "shortLabel": "Persistent chest pain or pressure",
+    "group": "emergency",
+    "explanation": "Chest symptoms can need immediate human assessment. Do not wait for a model response.",
+    "sourceIds": [
+      "cdc-flu",
+      "aha-first-aid"
+    ]
+  },
+  {
+    "id": "stroke_signs",
+    "text": "Has there been sudden one-sided weakness, facial drooping, or new trouble speaking?",
+    "textAr": "هل ظهر فجأة ضعف في جانب واحد من الجسم، أو تدلٍّ في الوجه، أو صعوبة جديدة في الكلام؟",
+    "shortLabel": "Sudden weakness or speech change",
+    "group": "emergency",
+    "explanation": "Record sudden changes even if they have now stopped. This is not a complete stroke screen.",
+    "sourceIds": [
+      "cdc-stroke"
+    ]
+  },
+  {
+    "id": "unresponsive",
+    "text": "Is the person unconscious or difficult to wake?",
+    "textAr": "هل الشخص فاقد للوعي أو يصعب إيقاظه؟",
+    "shortLabel": "Unconscious or difficult to wake",
+    "group": "emergency",
+    "explanation": "Reduced responsiveness requires immediate attention independent of diagnostic ranking.",
+    "sourceIds": [
+      "cdc-flu",
+      "aha-first-aid"
+    ]
+  },
+  {
+    "id": "severe_bleeding",
+    "text": "Is there heavy bleeding that will not stop, or vomiting of blood?",
+    "textAr": "هل يوجد نزيف غزير لا يتوقف، أو قيء يحتوي على دم؟",
+    "shortLabel": "Severe bleeding or vomiting blood",
+    "group": "emergency",
+    "explanation": "This is a conservative authored safety question, not a complete bleeding protocol.",
+    "sourceIds": [
+      "aha-first-aid",
+      "cdc-dengue"
+    ]
+  },
+  {
+    "id": "confusion",
+    "text": "Is there new or severe confusion?",
+    "textAr": "هل يوجد ارتباك ذهني جديد أو شديد؟",
+    "shortLabel": "New or severe confusion",
+    "group": "emergency",
+    "explanation": "New changes in awareness can accompany serious illness and need prompt assessment.",
+    "sourceIds": [
+      "cdc-flu",
+      "cdc-sepsis",
+      "cdc-stroke"
+    ]
+  },
+  {
+    "id": "child",
+    "text": "Is the person younger than 18?",
+    "textAr": "هل عمر الشخص أقل من ١٨ سنة؟",
+    "shortLabel": "Child or adolescent",
+    "group": "context",
+    "explanation": "The under-18 cutoff is the prototype's scope boundary, not a clinical risk threshold. Pediatric assessment is not implemented.",
+    "sourceIds": [
+      "cdc-flu"
+    ]
+  },
+  {
+    "id": "pregnant",
+    "text": "Is the person pregnant, possibly pregnant, or have they given birth within the past year?",
+    "textAr": "هل الشخص حامل، أو يُحتمل أن يكون حاملًا، أو حدثت ولادة خلال السنة الماضية؟",
+    "shortLabel": "Pregnancy or childbirth within the past year",
+    "group": "context",
+    "explanation": "Pregnancy and the year after childbirth are outside this prototype’s assessment scope. This flag does not identify every pregnancy-related emergency. Choose unknown when unsure.",
+    "sourceIds": [
+      "cdc-maternal-warning-signs"
+    ]
+  },
+  {
+    "id": "immunocompromised",
+    "text": "Has a healthcare professional said this person has a weakened immune system?",
+    "textAr": "هل أخبر مختص صحي هذا الشخص بأن لديه ضعفًا في جهاز المناعة؟",
+    "shortLabel": "Weakened immune system",
+    "group": "context",
+    "explanation": "Do not infer this from appearance or symptoms. Use unknown if it has not been established.",
+    "sourceIds": [
+      "cdc-norovirus",
+      "cdc-sepsis"
+    ]
+  },
+  {
+    "id": "older_adult",
+    "text": "Is the person 65 or older?",
+    "textAr": "هل عمر الشخص ٦٥ سنة أو أكثر؟",
+    "shortLabel": "Age 65 or older",
+    "group": "context",
+    "explanation": "Older adults can have different presentations. This prototype requests human review for this group.",
+    "sourceIds": [
+      "cdc-flu",
+      "cdc-pneumococcal"
+    ]
+  },
+  {
+    "id": "travel_exposure",
+    "text": "Does the person live in, or have they visited, an area with malaria or dengue risk?",
+    "textAr": "هل يقيم الشخص في منطقة توجد بها مخاطر الملاريا أو حمى الضنك، أو هل زار منطقة كهذه؟",
+    "shortLabel": "Relevant geographic exposure",
+    "group": "context",
+    "explanation": "Country, travel dates, and local epidemiology require separate confirmation. Unknown is not absence of exposure.",
+    "sourceIds": [
+      "cdc-malaria-diagnosis",
+      "cdc-dengue"
+    ]
+  },
+  {
+    "id": "fever",
+    "text": "Has there been a fever or a feeling of being feverish?",
+    "textAr": "هل حدثت حمى أو شعور بارتفاع حرارة الجسم؟",
+    "shortLabel": "Fever or feverishness",
+    "group": "symptom",
+    "explanation": "A reported feeling and a measured temperature are different observations. The prototype does not infer a temperature.",
+    "sourceIds": [
+      "cdc-flu",
+      "cdc-malaria"
+    ]
+  },
+  {
+    "id": "cough",
+    "text": "Has there been a cough?",
+    "textAr": "هل يوجد سعال؟",
+    "shortLabel": "Cough",
+    "group": "symptom",
+    "explanation": "A cough alone cannot identify its cause.",
+    "sourceIds": [
+      "cdc-flu",
+      "cdc-pneumococcal"
+    ]
+  },
+  {
+    "id": "fatigue",
+    "text": "Has the person felt unusually tired?",
+    "textAr": "هل شعر الشخص بتعب غير معتاد؟",
+    "shortLabel": "Unusual tiredness",
+    "group": "symptom",
+    "explanation": "This symptom occurs in many illnesses and has no assigned diagnostic probability.",
+    "sourceIds": [
+      "cdc-flu",
+      "cdc-malaria"
+    ]
+  },
+  {
+    "id": "body_aches",
+    "text": "Have there been body or muscle aches?",
+    "textAr": "هل توجد آلام في الجسم أو العضلات؟",
+    "shortLabel": "Body or muscle aches",
+    "group": "symptom",
+    "explanation": "The same finding can support several educational considerations.",
+    "sourceIds": [
+      "cdc-flu",
+      "cdc-dengue",
+      "cdc-malaria"
+    ]
+  },
+  {
+    "id": "vomiting",
+    "text": "Has the person been vomiting?",
+    "textAr": "هل حدث قيء؟",
+    "shortLabel": "Vomiting",
+    "group": "symptom",
+    "explanation": "Frequency, blood, hydration, and associated symptoms need further human assessment.",
+    "sourceIds": [
+      "cdc-norovirus",
+      "cdc-dengue"
+    ]
+  },
+  {
+    "id": "diarrhea",
+    "text": "Has the person had diarrhea?",
+    "textAr": "هل حدث إسهال؟",
+    "shortLabel": "Diarrhea",
+    "group": "symptom",
+    "explanation": "This question does not establish the cause or severity.",
+    "sourceIds": [
+      "cdc-norovirus"
+    ]
+  },
+  {
+    "id": "abdominal_pain",
+    "text": "Has there been pain in the abdomen or belly?",
+    "textAr": "هل يوجد ألم في البطن؟",
+    "shortLabel": "Abdominal pain",
+    "group": "symptom",
+    "explanation": "Severity, location, pregnancy, and associated bleeding are not resolved by this single question.",
+    "sourceIds": [
+      "cdc-norovirus",
+      "cdc-dengue",
+      "cdc-uti"
+    ]
+  },
+  {
+    "id": "urinary_pain",
+    "text": "Does passing urine hurt or burn?",
+    "textAr": "هل يوجد ألم أو حرقان أثناء التبول؟",
+    "shortLabel": "Pain with urination",
+    "group": "symptom",
+    "explanation": "Urinary symptoms can have more than one explanation.",
+    "sourceIds": [
+      "cdc-uti"
+    ]
+  },
+  {
+    "id": "urinary_frequency",
+    "text": "Has the person needed to pass urine more often than usual?",
+    "textAr": "هل يحتاج الشخص إلى التبول أكثر من المعتاد؟",
+    "shortLabel": "Frequent urination",
+    "group": "symptom",
+    "explanation": "This finding is distinct from passing less urine overall.",
+    "sourceIds": [
+      "cdc-uti"
+    ]
+  },
+  {
+    "id": "flank_pain",
+    "text": "Is there pain in the side or lower back?",
+    "textAr": "هل يوجد ألم في أحد الجانبين أو أسفل الظهر؟",
+    "shortLabel": "Side or lower back pain",
+    "group": "symptom",
+    "explanation": "With fever or urinary symptoms, this can require assessment for kidney involvement.",
+    "sourceIds": [
+      "cdc-uti"
+    ]
+  },
+  {
+    "id": "rash",
+    "text": "Has a new skin rash appeared?",
+    "textAr": "هل ظهر طفح جلدي جديد؟",
+    "shortLabel": "New rash",
+    "group": "symptom",
+    "explanation": "Many causes are outside the seed database; the app does not classify a rash.",
+    "sourceIds": [
+      "cdc-dengue"
+    ]
+  },
+  {
+    "id": "headache",
+    "text": "Has there been a headache?",
+    "textAr": "هل يوجد صداع؟",
+    "shortLabel": "Headache",
+    "group": "symptom",
+    "explanation": "A sudden severe headache or neurological change needs urgent assessment; this is not a complete headache screen.",
+    "sourceIds": [
+      "cdc-flu",
+      "cdc-stroke"
+    ]
+  },
+  {
+    "id": "bleeding",
+    "text": "Has there been unusual bleeding, such as from the gums or nose, or blood in the stool?",
+    "textAr": "هل حدث نزيف غير معتاد، مثل نزيف اللثة أو الأنف، أو وجود دم في البراز؟",
+    "shortLabel": "Unusual bleeding",
+    "group": "symptom",
+    "explanation": "Report severe bleeding in the emergency question as well. A single mild symptom does not establish dengue.",
+    "sourceIds": [
+      "cdc-dengue"
+    ]
+  },
+  {
+    "id": "low_urine",
+    "text": "Has the person passed much less urine than usual?",
+    "textAr": "هل أصبحت كمية البول أقل بكثير من المعتاد؟",
+    "shortLabel": "Reduced urine",
+    "group": "symptom",
+    "explanation": "Reduced urine can accompany dehydration and needs context. No pediatric or numeric threshold is implemented.",
+    "sourceIds": [
+      "cdc-norovirus",
+      "cdc-flu"
+    ]
+  }
+]

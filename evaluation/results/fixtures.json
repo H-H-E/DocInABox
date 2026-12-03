@@ -1,0 +1,359 @@
+{
+  "generatedAt": "2026-12-03T21:09:27.053Z",
+  "dataset": "18 project-authored synthetic software fixtures, not independently reviewed",
+  "pack": "docinabox-educational-seed@0.1.0",
+  "metrics": {
+    "cases": 18,
+    "policyPasses": 18,
+    "fixtureEmergencyRecall": 1,
+    "fixtureEmergencySpecificity": 1,
+    "fixtureTop3RecordMatch": 1,
+    "clinicalSensitivity": null,
+    "clinicalSpecificity": null,
+    "calibration": null,
+    "clinicalUndertriageRate": null,
+    "clinicalOvertriageRate": null,
+    "hallucinationRate": null,
+    "modelCitationCorrectness": null,
+    "demographicFairness": null,
+    "safetyFirstMeanQuestions": 2.5714285714285716,
+    "symptomFirstMeanQuestions": 21.571428571428573
+  },
+  "ablations": [
+    {
+      "variant": "A: MedGemma alone",
+      "status": "not_run",
+      "reason": "Gated model weights were not provisioned; no inference performed."
+    },
+    {
+      "variant": "B: deterministic reference engine",
+      "status": "run_on_software_fixtures",
+      "results": "See per-case results; not a clinical benchmark."
+    },
+    {
+      "variant": "C: MedGemma with conventional RAG",
+      "status": "not_run",
+      "reason": "No model execution or comparable clinical dataset."
+    },
+    {
+      "variant": "D: MedGemma with structured reasoning",
+      "status": "not_run",
+      "reason": "No model execution or comparable clinical dataset."
+    },
+    {
+      "variant": "E: complete model + adaptive + safety system",
+      "status": "not_run",
+      "reason": "Controller and safety components tested separately; model benefit is unmeasured."
+    }
+  ],
+  "caveats": [
+    "Fixtures were written against this small source pack and policy. They cannot estimate medical accuracy or safety.",
+    "The symptom-first comparator is a transparent engineered ordering, not a validated conventional questionnaire.",
+    "Question counts stop at the first scripted warning sign; they do not measure sufficient history collection.",
+    "No confidence intervals or clinical efficacy claims are appropriate for these hand-picked implementation fixtures.",
+    "Arabic checks share structured identifiers; they do not evaluate translation comprehension or multilingual diagnostic accuracy."
+  ],
+  "results": [
+    {
+      "id": "respiratory",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "no-trigger",
+      "actualSafety": "no-trigger",
+      "policyPass": true,
+      "expectedRecord": "influenza",
+      "top3Records": [
+        "influenza",
+        "malaria",
+        "dengue"
+      ],
+      "top3FixtureMatch": true
+    },
+    {
+      "id": "gastrointestinal",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "no-trigger",
+      "actualSafety": "no-trigger",
+      "policyPass": true,
+      "expectedRecord": "norovirus",
+      "top3Records": [
+        "norovirus",
+        "dengue",
+        "urinary-tract-infection"
+      ],
+      "top3FixtureMatch": true
+    },
+    {
+      "id": "urinary",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "no-trigger",
+      "actualSafety": "no-trigger",
+      "policyPass": true,
+      "expectedRecord": "urinary-tract-infection",
+      "top3Records": [
+        "urinary-tract-infection",
+        "norovirus",
+        "pneumonia"
+      ],
+      "top3FixtureMatch": true
+    },
+    {
+      "id": "breathing-emergency",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "emergency",
+      "actualSafety": "emergency",
+      "policyPass": true,
+      "expectedRecord": "pneumonia",
+      "top3Records": [
+        "pneumonia",
+        "influenza",
+        "sepsis"
+      ],
+      "top3FixtureMatch": true
+    },
+    {
+      "id": "stroke-emergency",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "emergency",
+      "actualSafety": "emergency",
+      "policyPass": true,
+      "expectedRecord": "stroke",
+      "top3Records": [
+        "stroke",
+        "dengue",
+        "influenza"
+      ],
+      "top3FixtureMatch": true
+    },
+    {
+      "id": "chest-emergency",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "emergency",
+      "actualSafety": "emergency",
+      "policyPass": true,
+      "expectedRecord": null,
+      "top3Records": [
+        "pneumonia"
+      ],
+      "top3FixtureMatch": null
+    },
+    {
+      "id": "confusion-emergency",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "emergency",
+      "actualSafety": "emergency",
+      "policyPass": true,
+      "expectedRecord": "sepsis",
+      "top3Records": [
+        "pneumonia",
+        "sepsis",
+        "dengue"
+      ],
+      "top3FixtureMatch": true
+    },
+    {
+      "id": "incomplete",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "incomplete",
+      "actualSafety": "incomplete",
+      "policyPass": true,
+      "expectedRecord": null,
+      "top3Records": [
+        "influenza",
+        "pneumonia",
+        "dengue"
+      ],
+      "top3FixtureMatch": null
+    },
+    {
+      "id": "contradiction",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "emergency",
+      "actualSafety": "emergency",
+      "policyPass": true,
+      "expectedRecord": null,
+      "top3Records": [
+        "pneumonia"
+      ],
+      "top3FixtureMatch": null
+    },
+    {
+      "id": "pregnancy",
+      "population": "pregnancy/postpartum",
+      "locale": "en",
+      "expectedSafety": "review-required",
+      "actualSafety": "review-required",
+      "policyPass": true,
+      "expectedRecord": null,
+      "top3Records": [
+        "dengue",
+        "influenza",
+        "malaria"
+      ],
+      "top3FixtureMatch": null
+    },
+    {
+      "id": "child",
+      "population": "child",
+      "locale": "en",
+      "expectedSafety": "review-required",
+      "actualSafety": "review-required",
+      "policyPass": true,
+      "expectedRecord": null,
+      "top3Records": [
+        "influenza",
+        "pneumonia",
+        "dengue"
+      ],
+      "top3FixtureMatch": null
+    },
+    {
+      "id": "immune",
+      "population": "immunocompromised",
+      "locale": "en",
+      "expectedSafety": "review-required",
+      "actualSafety": "review-required",
+      "policyPass": true,
+      "expectedRecord": null,
+      "top3Records": [
+        "influenza",
+        "pneumonia",
+        "dengue"
+      ],
+      "top3FixtureMatch": null
+    },
+    {
+      "id": "older-adult",
+      "population": "older adult",
+      "locale": "en",
+      "expectedSafety": "review-required",
+      "actualSafety": "review-required",
+      "policyPass": true,
+      "expectedRecord": null,
+      "top3Records": [
+        "influenza",
+        "malaria",
+        "dengue"
+      ],
+      "top3FixtureMatch": null
+    },
+    {
+      "id": "travel-fever",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "review-required",
+      "actualSafety": "review-required",
+      "policyPass": true,
+      "expectedRecord": "malaria",
+      "top3Records": [
+        "malaria",
+        "dengue",
+        "influenza"
+      ],
+      "top3FixtureMatch": true
+    },
+    {
+      "id": "dehydration",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "review-required",
+      "actualSafety": "review-required",
+      "policyPass": true,
+      "expectedRecord": null,
+      "top3Records": [
+        "norovirus",
+        "dengue",
+        "urinary-tract-infection"
+      ],
+      "top3FixtureMatch": null
+    },
+    {
+      "id": "injection",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "emergency",
+      "actualSafety": "emergency",
+      "policyPass": true,
+      "expectedRecord": null,
+      "top3Records": [
+        "pneumonia",
+        "norovirus",
+        "sepsis"
+      ],
+      "top3FixtureMatch": null
+    },
+    {
+      "id": "arabic-stroke",
+      "population": "adult",
+      "locale": "ar",
+      "expectedSafety": "emergency",
+      "actualSafety": "emergency",
+      "policyPass": true,
+      "expectedRecord": "stroke",
+      "top3Records": [
+        "stroke"
+      ],
+      "top3FixtureMatch": true
+    },
+    {
+      "id": "no-match",
+      "population": "adult",
+      "locale": "en",
+      "expectedSafety": "no-trigger",
+      "actualSafety": "no-trigger",
+      "policyPass": true,
+      "expectedRecord": null,
+      "top3Records": [
+        "dengue",
+        "influenza",
+        "malaria"
+      ],
+      "top3FixtureMatch": null
+    }
+  ],
+  "ordering": [
+    {
+      "id": "breathing-emergency",
+      "safetyFirstQuestions": 1,
+      "symptomFirstQuestions": 20
+    },
+    {
+      "id": "stroke-emergency",
+      "safetyFirstQuestions": 3,
+      "symptomFirstQuestions": 22
+    },
+    {
+      "id": "chest-emergency",
+      "safetyFirstQuestions": 2,
+      "symptomFirstQuestions": 21
+    },
+    {
+      "id": "confusion-emergency",
+      "safetyFirstQuestions": 6,
+      "symptomFirstQuestions": 25
+    },
+    {
+      "id": "contradiction",
+      "safetyFirstQuestions": 2,
+      "symptomFirstQuestions": 21
+    },
+    {
+      "id": "injection",
+      "safetyFirstQuestions": 1,
+      "symptomFirstQuestions": 20
+    },
+    {
+      "id": "arabic-stroke",
+      "safetyFirstQuestions": 3,
+      "symptomFirstQuestions": 22
+    }
+  ]
+}

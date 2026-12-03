@@ -1,0 +1,11 @@
+{
+  "sourceRecords": 8,
+  "sources": 11,
+  "questions": 25,
+  "jsonBytes": 15384,
+  "gzipBytes": 4177,
+  "compressionRatio": 0.2715,
+  "clinicalCoverage": null,
+  "estimatedPrimaryCareCoverage": null,
+  "note": "Compression measurement is real. Eight authored examples do not establish any percentage of clinical knowledge coverage."
+}

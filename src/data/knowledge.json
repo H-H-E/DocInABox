@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "id": "docinabox-educational-seed",
+  "version": "0.1.0",
+  "generated": "2026-12-03",
+  "scope": "Eight original, unreviewed educational summaries for synthetic-case software research only. This is not a primary-care guideline, a complete differential, a triage protocol, or a clinically validated knowledge base.",
+  "license": "Original project-authored factual summaries and source citations. Upstream source content retains its own terms; no upstream guideline, image, logo, or long passage is redistributed. Source: CDC for the cited health facts. Original information is available free at cdc.gov. No endorsement by CDC, HHS, the U.S. Government, AHA, or the American Red Cross. See docs/research/knowledge-and-licensing.md.",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "id": "cdc-flu",
+      "title": "Signs and Symptoms of Flu",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/flu/signs-symptoms/index.html",
+      "published": "2024-08-26",
+      "accessed": "2026-12-03",
+      "license": "Original factual summary; reference only. CDC agency-material terms apply to source content: https://www.cdc.gov/other/agencymaterials.html"
+    },
+    {
+      "id": "cdc-norovirus",
+      "title": "About Norovirus",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/norovirus/about/",
+      "published": "2024-04-24",
+      "accessed": "2026-12-03",
+      "license": "Original factual summary; reference only. CDC agency-material terms apply to source content: https://www.cdc.gov/other/agencymaterials.html"
+    },
+    {
+      "id": "cdc-pneumococcal",
+      "title": "Pneumococcal Disease Symptoms and Complications",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/pneumococcal/signs-symptoms/",
+      "published": "2026-02-25",
+      "accessed": "2026-12-03",
+      "license": "Original factual summary; reference only. CDC agency-material terms apply to source content: https://www.cdc.gov/other/agencymaterials.html"
+    },
+    {
+      "id": "cdc-uti",
+      "title": "Urinary Tract Infection Basics",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/uti/about/",
+      "published": "2026-09-22",
+      "accessed": "2026-12-03",
+      "license": "Original factual summary; reference only. CDC agency-material terms apply to source content: https://www.cdc.gov/other/agencymaterials.html"
+    },
+    {
+      "id": "cdc-dengue",
+      "title": "Symptoms of Dengue and Testing",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/dengue/signs-symptoms/",
+      "published": "2026-10-19",
+      "accessed": "2026-12-03",
+      "license": "Original factual summary; reference only. CDC agency-material terms apply to source content: https://www.cdc.gov/other/agencymaterials.html"
+    },
+    {
+      "id": "cdc-malaria",
+      "title": "Symptoms of Malaria",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/malaria/symptoms/",
+      "published": "2026-11-30",
+      "accessed": "2026-12-03",
+      "license": "Original factual summary; reference only. CDC agency-material terms apply to source content: https://www.cdc.gov/other/agencymaterials.html"
+    },
+    {
+      "id": "cdc-malaria-diagnosis",
+      "title": "Clinical Testing and Diagnosis for Malaria",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/malaria/hcp/diagnosis-testing/",
+      "published": "2024-03-20",
+      "accessed": "2026-12-03",
+      "license": "Original factual summary; reference only. CDC agency-material terms apply to source content: https://www.cdc.gov/other/agencymaterials.html"
+    },
+    {
+      "id": "cdc-sepsis",
+      "title": "About Sepsis",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/sepsis/about/",
+      "published": "2026-08-17",
+      "accessed": "2026-12-03",
+      "license": "Original factual summary; reference only. CDC agency-material terms apply to source content: https://www.cdc.gov/other/agencymaterials.html"
+    },
+    {
+      "id": "cdc-stroke",
+      "title": "Signs and Symptoms of Stroke",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/stroke/signs-symptoms/",
+      "published": "2026-05-19",
+      "accessed": "2026-12-03",
+      "license": "Original factual summary; reference only. CDC agency-material terms apply to source content: https://www.cdc.gov/other/agencymaterials.html"
+    },
+    {
+      "id": "aha-first-aid",
+      "title": "2024 American Heart Association and American Red Cross Guidelines for First Aid",
+      "publisher": "American Heart Association and American Red Cross",
+      "url": "https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines",
+      "published": "2024 (day not verified)",
+      "accessed": "2026-12-03",
+      "license": "Copyright belongs to source owners. Link citation only; guideline text, tables, algorithms, and figures are not bundled."
+    },
+    {
+      "id": "cdc-maternal-warning-signs",
+      "title": "Urgent Maternal Warning Signs and Symptoms",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+      "published": "2024-05-15",
+      "accessed": "2026-12-03",
+      "license": "Link citation only. CDC page credits the Alliance for Innovation on Maternal Health for the warning-sign list. The list, artwork, and source text are not bundled; this project authors its own conservative scope question."
+    }
+  ],
+  "conditions": [
+    {
+      "id": "influenza",
+      "name": "Influenza-like illness",
+      "synonyms": [
+        "flu",
+        "influenza",
+        "respiratory illness"
+      ],
+      "summary": "A respiratory presentation compatible with influenza overlaps with several other infections. Symptoms alone do not establish the cause.",
+      "typical": [
+        "Cough with feverishness, body aches, headache, or fatigue"
+      ],
+      "atypical": [
+        "Fever can be absent"
+      ],
+      "onset": "Often begins abruptly.",
+      "riskFactors": [
+        "Pregnancy, older age, young childhood, or chronic medical conditions can increase complication risk."
+      ],
+      "supporting": [
+        "cough",
+        "fever",
+        "body_aches",
+        "fatigue",
+        "headache"
+      ],
+      "contradicting": [],
+      "alternatives": [
+        "Other respiratory viruses",
+        "Pneumonia"
+      ],
+      "warningSigns": [
+        "Breathing difficulty",
+        "Persistent chest pressure",
+        "New confusion or difficulty waking"
+      ],
+      "examinations": [
+        "Clinical examination is needed when severity or complications are uncertain."
+      ],
+      "tests": [
+        "Influenza testing can help identify the virus."
+      ],
+      "referral": "A clinician must assess concerning, worsening, or high-risk presentations.",
+      "geography": "No prevalence or geographic probability is assigned.",
+      "sourceIds": [
+        "cdc-flu"
+      ],
+      "evidenceQuality": "Public health information; no formal evidence grade assigned to this authored summary.",
+      "guidelineVersion": "CDC source-page date 2024-08-26; not a clinical protocol.",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "norovirus",
+      "name": "Acute gastroenteritis (norovirus example)",
+      "synonyms": [
+        "stomach bug",
+        "norovirus",
+        "vomiting and diarrhea"
+      ],
+      "summary": "Norovirus is one possible explanation for an acute vomiting-and-diarrhea presentation. The record cannot identify the pathogen.",
+      "typical": [
+        "Vomiting, diarrhea, nausea, and abdominal discomfort"
+      ],
+      "atypical": [],
+      "onset": "Often starts 12 to 48 hours after exposure.",
+      "riskFactors": [
+        "Contact with an ill person or contaminated food or water"
+      ],
+      "supporting": [
+        "vomiting",
+        "diarrhea",
+        "abdominal_pain"
+      ],
+      "contradicting": [],
+      "alternatives": [
+        "Other gastrointestinal infections",
+        "Other causes of vomiting or abdominal pain"
+      ],
+      "warningSigns": [
+        "Reduced urine, dry mouth, dizziness, or unusual sleepiness can accompany dehydration."
+      ],
+      "examinations": [
+        "Hydration and clinical severity need human assessment."
+      ],
+      "tests": [
+        "Not specified in this seed record."
+      ],
+      "referral": "Human review is needed when dehydration or another concerning feature is possible.",
+      "geography": "No prevalence or geographic probability is assigned.",
+      "sourceIds": [
+        "cdc-norovirus"
+      ],
+      "evidenceQuality": "Public health information; no formal evidence grade assigned to this authored summary.",
+      "guidelineVersion": "CDC source-page date 2024-04-24; not a clinical protocol.",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "pneumonia",
+      "name": "Pneumonia (pneumococcal example)",
+      "synonyms": [
+        "lung infection",
+        "pneumococcal pneumonia"
+      ],
+      "summary": "Pneumonia is an important consideration in a cough-and-fever presentation. The cited example concerns pneumococcal disease and does not establish the organism.",
+      "typical": [
+        "Cough, fever, chills, chest discomfort, or breathing difficulty"
+      ],
+      "atypical": [
+        "Older adults may instead show confusion or reduced alertness."
+      ],
+      "onset": "Course varies; not assigned as an exclusion criterion.",
+      "riskFactors": [],
+      "supporting": [
+        "cough",
+        "fever",
+        "severe_breathing",
+        "chest_pressure",
+        "confusion"
+      ],
+      "contradicting": [],
+      "alternatives": [
+        "Other respiratory infections",
+        "Other serious causes of breathing difficulty or chest pain"
+      ],
+      "warningSigns": [
+        "Breathing difficulty",
+        "Reduced alertness"
+      ],
+      "examinations": [
+        "A healthcare professional must assess suspected serious infection."
+      ],
+      "tests": [
+        "Not specified in this seed record; symptoms do not confirm the diagnosis."
+      ],
+      "referral": "Suspected serious infection needs prompt professional evaluation.",
+      "geography": "No prevalence or geographic probability is assigned.",
+      "sourceIds": [
+        "cdc-pneumococcal"
+      ],
+      "evidenceQuality": "Public health information; no formal evidence grade assigned to this authored summary.",
+      "guidelineVersion": "CDC source-page date 2026-02-25; limited to the pneumococcal example.",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "urinary-tract-infection",
+      "name": "Urinary tract infection consideration",
+      "synonyms": [
+        "UTI",
+        "bladder infection",
+        "cystitis"
+      ],
+      "summary": "Urinary pain and frequency can accompany bladder infection; other explanations remain possible.",
+      "typical": [
+        "Pain with urination, frequent urges, or lower abdominal discomfort"
+      ],
+      "atypical": [
+        "Young children may not describe urinary symptoms."
+      ],
+      "onset": "Not specified in this seed record.",
+      "riskFactors": [
+        "Previous UTI",
+        "Pregnancy",
+        "Urinary tract structural problems"
+      ],
+      "supporting": [
+        "urinary_pain",
+        "urinary_frequency",
+        "abdominal_pain"
+      ],
+      "contradicting": [],
+      "alternatives": [
+        "Kidney infection",
+        "Sexually transmitted infection"
+      ],
+      "warningSigns": [
+        "Fever with back or side pain can indicate kidney involvement."
+      ],
+      "examinations": [
+        "History and physical examination by a healthcare professional"
+      ],
+      "tests": [
+        "Urine tests when clinically indicated"
+      ],
+      "referral": "A healthcare professional should evaluate urinary symptoms; this prototype does not choose antibiotics.",
+      "geography": "No prevalence or geographic probability is assigned.",
+      "sourceIds": [
+        "cdc-uti"
+      ],
+      "evidenceQuality": "Public health information; no formal evidence grade assigned to this authored summary.",
+      "guidelineVersion": "CDC source-page date 2026-09-22; not a treatment guideline.",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "dengue",
+      "name": "Dengue consideration",
+      "synonyms": [
+        "dengue fever",
+        "mosquito-associated fever"
+      ],
+      "summary": "Dengue can cause a febrile illness after relevant geographic exposure. Symptoms overlap with other infections.",
+      "typical": [
+        "Fever with headache, body aches, nausea, vomiting, or rash"
+      ],
+      "atypical": [],
+      "onset": "Warning signs can emerge after the fever subsides.",
+      "riskFactors": [
+        "Residence in or recent travel to an area with dengue risk"
+      ],
+      "supporting": [
+        "fever",
+        "headache",
+        "body_aches",
+        "vomiting",
+        "rash",
+        "travel_exposure"
+      ],
+      "contradicting": [],
+      "alternatives": [
+        "Malaria",
+        "Other febrile illnesses"
+      ],
+      "warningSigns": [
+        "Abdominal pain, repeated vomiting, bleeding, or marked restlessness require urgent evaluation."
+      ],
+      "examinations": [
+        "Clinical assessment of warning signs and illness severity"
+      ],
+      "tests": [
+        "Blood testing is used to confirm dengue."
+      ],
+      "referral": "Possible warning signs require immediate assessment; falling fever is not reassurance.",
+      "geography": "Exposure must be established locally; no country-level prevalence is inferred.",
+      "sourceIds": [
+        "cdc-dengue"
+      ],
+      "evidenceQuality": "Public health information; no formal evidence grade assigned to this authored summary.",
+      "guidelineVersion": "CDC page updated 2026-10-19; source review shown as 2025-05-22.",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "malaria",
+      "name": "Malaria consideration",
+      "synonyms": [
+        "malaria",
+        "fever after travel"
+      ],
+      "summary": "Fever with relevant malaria exposure requires urgent professional investigation. This record cannot confirm or exclude malaria.",
+      "typical": [
+        "Fever, chills, headache, fatigue, body aches, or gastrointestinal symptoms"
+      ],
+      "atypical": [
+        "Illness may appear long after travel."
+      ],
+      "onset": "Timing varies; a narrow recent-travel window must not be used to exclude it.",
+      "riskFactors": [
+        "Residence in or travel to an area where malaria transmission occurs"
+      ],
+      "supporting": [
+        "fever",
+        "headache",
+        "fatigue",
+        "body_aches",
+        "travel_exposure"
+      ],
+      "contradicting": [],
+      "alternatives": [
+        "Dengue",
+        "Other causes of fever"
+      ],
+      "warningSigns": [
+        "Confusion, seizures, or reduced consciousness can accompany severe illness."
+      ],
+      "examinations": [
+        "Clinical assessment and exposure history"
+      ],
+      "tests": [
+        "Urgent laboratory confirmation, including blood smear or locally appropriate validated testing"
+      ],
+      "referral": "Potential malaria needs urgent assessment even when local testing is unavailable.",
+      "geography": "No estimated local prevalence; absence of reported travel does not exclude all transmission routes.",
+      "sourceIds": [
+        "cdc-malaria",
+        "cdc-malaria-diagnosis"
+      ],
+      "evidenceQuality": "Public health information plus diagnostic guidance; no diagnostic probabilities assigned.",
+      "guidelineVersion": "Symptoms source review 2026-11-30; diagnosis source heading 2024-03-20.",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "sepsis",
+      "name": "Sepsis warning consideration",
+      "synonyms": [
+        "sepsis",
+        "serious infection"
+      ],
+      "summary": "Sepsis is a time-critical complication of infection. A symptom checklist cannot rule it out.",
+      "typical": [
+        "Possible infection with confusion, extreme discomfort, abnormal temperature, or breathing difficulty"
+      ],
+      "atypical": [],
+      "onset": "Can deteriorate rapidly.",
+      "riskFactors": [
+        "Underlying illness or recent hospitalization can increase risk."
+      ],
+      "supporting": [
+        "fever",
+        "confusion",
+        "severe_breathing"
+      ],
+      "contradicting": [],
+      "alternatives": [
+        "Other serious causes of impaired consciousness or breathing difficulty"
+      ],
+      "warningSigns": [
+        "Confusion or breathing difficulty in an ill person requires urgent assessment."
+      ],
+      "examinations": [
+        "Professional assessment of vital signs, infection, and organ function"
+      ],
+      "tests": [
+        "Tests for infection and organ injury are chosen by clinicians."
+      ],
+      "referral": "Possible sepsis requires immediate clinical evaluation.",
+      "geography": "No geographic probability is assigned.",
+      "sourceIds": [
+        "cdc-sepsis"
+      ],
+      "evidenceQuality": "Public health information; not a validated sepsis prediction score.",
+      "guidelineVersion": "CDC source-page date 2026-08-17.",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "id": "stroke",
+      "name": "Stroke warning consideration",
+      "synonyms": [
+        "stroke",
+        "sudden weakness",
+        "sudden speech change"
+      ],
+      "summary": "Sudden focal neurological symptoms can signal stroke and need emergency assessment.",
+      "typical": [
+        "Sudden one-sided weakness or new difficulty speaking"
+      ],
+      "atypical": [
+        "Sudden vision or balance problems may also occur."
+      ],
+      "onset": "Sudden onset matters; record when the change was first noticed.",
+      "riskFactors": [],
+      "supporting": [
+        "stroke_signs",
+        "confusion"
+      ],
+      "contradicting": [],
+      "alternatives": [
+        "Other neurological or metabolic emergencies"
+      ],
+      "warningSigns": [
+        "Symptoms that resolve still require urgent clinical attention."
+      ],
+      "examinations": [
+        "Emergency neurological assessment"
+      ],
+      "tests": [
+        "Not specified in this seed record; a questionnaire cannot establish stroke type."
+      ],
+      "referral": "Emergency services should assess possible stroke without waiting for this interview.",
+      "geography": "Emergency contact arrangements must be configured locally.",
+      "sourceIds": [
+        "cdc-stroke"
+      ],
+      "evidenceQuality": "Public health warning-sign information; not a stroke diagnosis tool.",
+      "guidelineVersion": "CDC source-page date 2026-05-19.",
+      "reviewStatus": "unreviewed"
+    }
+  ]
+}

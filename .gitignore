@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.DS_Store
+*.litertlm
+*.onnx
+*.safetensors
+public/runtime/
+*.local
+.env*
+!.env.example

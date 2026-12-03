@@ -1,0 +1,33 @@
+{
+  "name": "doc-in-a-box",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first, synthetic-only medical decision-support research prototype",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "ingest": "node scripts/ingest.mjs",
+    "prepare:runtime": "node scripts/prepare-runtime.mjs",
+    "build": "npm run ingest && npm run prepare:runtime && tsc --noEmit && vite build && node scripts/build-offline.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:browser": "playwright test",
+    "evaluate": "node --import tsx scripts/evaluate.ts",
+    "bench": "node --import tsx scripts/benchmark.ts",
+    "check": "npm run test && npm run build && npm run evaluate"
+  },
+  "dependencies": {
+    "@litert-lm/core": "0.20.1",
+    "hash-wasm": "4.13.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "records": 8,
+  "representations": {
+    "json": {
+      "bytes": 15384,
+      "gzip_bytes": 4219,
+      "preserves_all_fields": true
+    },
+    "sqlite_json_and_fts5": {
+      "bytes": 57344,
+      "gzip_bytes": 7969,
+      "preserves_all_fields": true
+    },
+    "supporting_matrix_projection": {
+      "boolean_cells": 200,
+      "packed_payload_bytes": 25,
+      "preserves_all_fields": false,
+      "omitted": "All prose, provenance, labels, alternatives, examinations, tests and evidence quality; not comparable as a complete knowledge base."
+    }
+  },
+  "timing": {
+    "json_parse": {
+      "median_ms": 0.038587,
+      "p95_ms": 0.086508,
+      "repetitions": 300
+    },
+    "lexical_five_queries": {
+      "median_ms": 0.004647,
+      "p95_ms": 0.005267,
+      "repetitions": 300
+    },
+    "sqlite_fts5_five_queries": {
+      "median_ms": 0.0344565,
+      "p95_ms": 0.057285,
+      "repetitions": 300
+    }
+  },
+  "limits": "Eight authored records on the build host. Query semantics differ (substring versus FTS token matching). Browser SQLite/WASM startup, larger-corpus recall, GPU memory and clinical utility are not measured. These data justify only the small seed-pack choice.",
+  "decision": "Ship compact JSON with in-memory lexical matching for this seed. Re-measure SQLite FTS5 on a clinically curated corpus before scaling. No embedding model is needed for eight records."
+}

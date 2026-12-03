@@ -1,0 +1,7 @@
+{
+  "version": "c1ddd785eebdd9f7",
+  "coreBytes": 367850,
+  "optionalRuntimeBytes": 126481283,
+  "modelBundled": false,
+  "note": "Raw transfer bytes before HTTP compression; excludes source maps. Runtime downloads only on model initialization."
+}

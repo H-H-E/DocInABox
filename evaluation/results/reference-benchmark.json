@@ -1,0 +1,30 @@
+{
+  "kind": "Reference-engine microbenchmark only",
+  "timestamp": "2026-12-03T21:09:27.608Z",
+  "iterations": 300,
+  "records": 8,
+  "medianMs": 0.113,
+  "p95Ms": 1.1166,
+  "environment": "Node.js/24",
+  "modelExecution": "not measured",
+  "modelInitialization": null,
+  "timeToFirstToken": null,
+  "peakGpuMemory": null,
+  "energyConsumption": null,
+  "note": "Synthetic fixtures, hot in-memory records. Not medical accuracy, cold-start latency or an inexpensive-device benchmark.",
+  "host": {
+    "platform": "linux",
+    "architecture": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9,
+    "node": "v24.22.3"
+  },
+  "memorySnapshotBytes": {
+    "rss": 82477056,
+    "heapTotal": 34795520,
+    "heapUsed": 23743512,
+    "external": 5491868,
+    "arrayBuffers": 1260963
+  },
+  "caveat": "Process memory snapshot is not peak device memory or a model memory benchmark."
+}
