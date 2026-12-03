@@ -10,7 +10,10 @@ const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 // would be hashed as decoded bytes, unlike its on-disk digest. Cache the raw
 // equivalent instead; exclude our own generated outputs for idempotent reruns.
 const all = files('dist').filter(file => !/\.(map|gz|br)$/.test(file) && !file.endsWith('_headers') && !['sw.js', 'offline-manifest.json'].includes(path.basename(file)));
-const entries = all.map(file => ({ path: './' + path.relative('dist', file).split(path.sep).join('/'), bytes: fs.statSync(file).size, sha256: digest(fs.readFileSync(file)) }));
+// Multi-gigabyte operator-provisioned weights are streamed into OPFS on explicit
+// install, never read into build memory or placed in the lightweight SW cache.
+const staticFiles = all.filter(file => !path.relative('dist', file).split(path.sep).join('/').startsWith('models/') || path.basename(file) === 'manifest.json');
+const entries = staticFiles.map(file => ({ path: './' + path.relative('dist', file).split(path.sep).join('/'), bytes: fs.statSync(file).size, sha256: digest(fs.readFileSync(file)) }));
 const core = entries.filter(e => !e.path.startsWith('./runtime/'));
 const runtime = entries.filter(e => e.path.startsWith('./runtime/'));
 const version = digest(Buffer.from(JSON.stringify(core))).slice(0, 16);
@@ -64,7 +67,9 @@ self.addEventListener('fetch', event => {
 });
 `;
 fs.writeFileSync('dist/sw.js', code);
-const manifest = { version, coreBytes: core.reduce((n, e) => n + e.bytes, 0), optionalRuntimeBytes: runtime.reduce((n, e) => n + e.bytes, 0), modelBytes: null, core, runtime };
+const bundledModelPath = 'dist/models/medgemma-2-e4b-it.litertlm';
+const modelBytes = fs.existsSync(bundledModelPath) ? fs.statSync(bundledModelPath).size : null;
+const manifest = { version, coreBytes: core.reduce((n, e) => n + e.bytes, 0), optionalRuntimeBytes: runtime.reduce((n, e) => n + e.bytes, 0), modelBytes, core, runtime };
 fs.writeFileSync('dist/offline-manifest.json', JSON.stringify(manifest, null, 2));
-fs.writeFileSync('evaluation/results/build-size.json', JSON.stringify({ version, coreBytes: manifest.coreBytes, optionalRuntimeBytes: manifest.optionalRuntimeBytes, modelBundled: false, note: 'Raw transfer bytes before HTTP compression; excludes source maps. Runtime downloads only on model initialization.' }, null, 2) + '\n');
-console.log(`Verified offline shell: ${manifest.coreBytes} bytes; optional runtime: ${manifest.optionalRuntimeBytes} bytes; model weights not included.`);
+fs.writeFileSync('evaluation/results/build-size.json', JSON.stringify({ version, coreBytes: manifest.coreBytes, optionalRuntimeBytes: manifest.optionalRuntimeBytes, modelBundled: modelBytes !== null, modelBytes, note: 'Raw transfer bytes before HTTP compression; excludes source maps. Model weights use separate OPFS storage on explicit install. Runtime downloads only on model initialization.' }, null, 2) + '\n');
+console.log(`Verified offline shell: ${manifest.coreBytes} bytes; optional runtime: ${manifest.optionalRuntimeBytes} bytes; model: ${modelBytes === null ? 'provider download / local import' : modelBytes + ' provisioned bytes, excluded from app cache'}.`);

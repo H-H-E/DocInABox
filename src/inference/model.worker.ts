@@ -23,7 +23,7 @@ async function run(message: ModelWorkerRequest) {
   if (message.type === 'initialize') {
     checkpointSha256 = await verifyModelChecksum(message.file, message.expectedSha256, (progress) => {
       scope.postMessage({ id: message.id, type: 'status', status: {
-        phase: 'verifying', message: 'Checking model integrity against the supplied digest…', progress,
+        phase: 'verifying', message: 'Checking model integrity against the pinned checkpoint digest…', progress,
       } });
     });
     scope.postMessage({ id: message.id, type: 'status', status: {

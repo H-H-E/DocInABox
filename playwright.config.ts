@@ -11,8 +11,11 @@ export default defineConfig({
       args: process.env.PLAYWRIGHT_CONTAINER_ARGS ? JSON.parse(process.env.PLAYWRIGHT_CONTAINER_ARGS) : [],
     },
   },
-  webServer: {
+  webServer: [{
     command: 'node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173',
     url: 'http://127.0.0.1:4173', reuseExistingServer: !process.env.CI, timeout: 30_000,
-  },
+  }, {
+    command: 'node node_modules/vite/bin/vite.js build --config tests/browser/model-harness.vite.ts && node node_modules/vite/bin/vite.js preview --config tests/browser/model-harness.vite.ts',
+    url: 'http://127.0.0.1:4174/model-harness.html', reuseExistingServer: !process.env.CI, timeout: 30_000,
+  }],
 });

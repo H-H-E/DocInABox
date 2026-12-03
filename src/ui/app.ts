@@ -5,6 +5,9 @@ import {
 } from '../core/index';
 import type { Answer, Analysis, Condition, Locale, Question, Session } from '../core/types';
 import { createLocalModelAdapter } from '../inference/adapter';
+import { MEDGEMMA } from '../models/catalog';
+import { createModelInstaller, type InstallStatus } from '../models/installer';
+import { resolveModelSource } from '../models/source';
 import './styles.css';
 
 type View = 'interview' | 'clinical' | 'reference' | 'device';
@@ -44,11 +47,19 @@ export function mountApp(root: HTMLElement): void {
   let benchmarkResult: Record<string, unknown> | null = null;
   let working = '';
   let modelFile: File | null = null;
-  let modelSha = '';
+  let modelOperation: 'download' | 'import' | '' = '';
+  let removeModelConfirmation = false;
+  let modelSource: 'huggingface' | 'bundled' = 'huggingface';
+  let sourceConfigured = false;
+  let sourceResolving = false;
+  let sourceError = '';
+  let installerRenderAt = 0;
+  let installerPhase = '';
   let modelDraft = '';
   let pendingInstall: (Event & { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> }) | null = null;
   let savedAvailable = false;
   const model = createLocalModelAdapter();
+  let installer = createModelInstaller();
 
   function announce(message: string): void {
     toast = message;
@@ -120,7 +131,7 @@ export function mountApp(root: HTMLElement): void {
       <div class="candidate-list">${a.candidates.length ? a.candidates.map((c,i) => `<article class="candidate"><div class="candidate-heading"><span class="candidate-index">${String(i + 1).padStart(2,'0')}</span><div><h3>${escape(c.condition.name)}</h3><p>${escape(c.condition.summary)}</p></div></div><div class="evidence-grid"><div><span class="tiny-label">SUPPORTING FINDINGS</span><div class="chips">${chips(c.supporting, 'positive')}</div></div><div><span class="tiny-label">CONTRADICTORY FINDINGS</span><div class="chips">${c.contradictory.length ? chips(c.contradictory, 'caution') : '<span class="muted small">No exclusion rules in this seed pack.</span>'}</div></div></div><details class="candidate-details"><summary>Missing information & source evidence</summary><div class="detail-body"><span class="tiny-label">UNRESOLVED FINDINGS</span><div class="chips">${chips(c.missing)}</div><h4>Investigations for professional review</h4><ul>${c.condition.tests.map(t => `<li>${escape(t)}</li>`).join('')}</ul><p>${escape(c.condition.referral)}</p><div class="source-stack">${sources(c.condition.sourceIds)}</div></div></details></article>`).join('') : '<div class="empty-state"><span>' + icons.book + '</span><h3>Start with the findings.</h3><p>Complete some interview questions or load a synthetic case to inspect related reference records.</p><button class="button outline" data-view="interview">Open the interview ' + icons.arrow + '</button></div>'}</div></section>
       <section class="panel observations-panel"><div class="panel-header"><h2>Structured history</h2><span class="tiny-tag">EDITABLE</span></div><p class="section-intro">Explicitly absent, unknown, unreported, and conflicting remain separate states.</p><div class="history-fields"><label for="chief-complaint">Practice case description<input id="chief-complaint" value="${escape(session.chiefComplaint)}" placeholder="Describe an invented presentation" maxlength="2000"></label><label for="setting">Resource setting<select id="setting"><option value="urban" ${session.setting === 'urban' ? 'selected' : ''}>Urban primary care</option><option value="rural" ${session.setting === 'rural' ? 'selected' : ''}>Rural community</option><option value="humanitarian" ${session.setting === 'humanitarian' ? 'selected' : ''}>Humanitarian field clinic</option><option value="no-lab" ${session.setting === 'no-lab' ? 'selected' : ''}>No laboratory access</option></select></label></div><p class="inline-note">Free text is a research note and search cue. It is not a validated warning-sign screen. Use the structured answers below.</p><div class="findings-table">${(['emergency','context','symptom'] as const).map(group => `<details ${group === 'emergency' ? 'open' : ''}><summary>${group === 'emergency' ? 'Warning signs' : group === 'context' ? 'Patient context' : 'Symptoms'}<span>${QUESTIONS.filter(q=>q.group===group).length} fields</span></summary><div>${QUESTIONS.filter(q=>q.group===group).map(q => `<div class="finding-row"><label for="finding-${escape(q.id)}">${escape(q.shortLabel)}</label><select id="finding-${escape(q.id)}" data-finding="${escape(q.id)}">${Object.entries(stateName).map(([value,label]) => `<option value="${value}" ${(session.findings[q.id]?.state ?? 'unreported') === value ? 'selected' : ''}>${label}</option>`).join('')}</select></div>`).join('')}</div></details>`).join('')}</div></section></div>
       <aside class="clinical-sidebar"><section class="panel handoff-panel"><div class="panel-header"><h2>Portable handoff</h2><span class="tiny-tag">${reportEdited ? 'EDITED' : 'DRAFT'}</span></div><p class="section-intro">Review and edit this synthetic summary before exporting. No automatic sharing.</p><label class="sr-only" for="handoff">Editable synthetic clinical handoff</label><textarea id="handoff" class="handoff-text" spellcheck="false" maxlength="20000">${escape(handoff)}</textarea><div class="stack-buttons"><button class="button primary full-width" data-action="download">${icons.save} Download text report</button><button class="button outline full-width" data-action="copy">Copy to clipboard</button>${reportEdited ? '<button class="text-button" data-action="reset-report">Rebuild from recorded findings</button>' : ''}</div></section>
-      <section class="panel model-draft-panel"><div class="panel-header"><h2>Optional local model</h2></div><p class="section-intro">${model.status.phase === 'ready' ? 'MedGemma is loaded. Generate a constrained draft for comparison.' : 'The deterministic handoff works now. Load MedGemma in Device to test the optional inference adapter.'}</p><button class="button outline full-width" ${model.status.phase !== 'ready' || working ? 'disabled' : ''} data-action="model-summary">${working === 'summary' ? 'Generating…' : 'Generate research draft'}</button>${modelDraft ? `<pre class="model-output">${escape(modelDraft)}</pre>` : ''}${model.status.phase !== 'ready' ? '<button class="text-button" data-view="device">Model setup ' + icons.arrow + '</button>' : ''}</section>
+      <section class="panel model-draft-panel"><div class="panel-header"><h2>Optional local model</h2></div><p class="section-intro">${model.status.phase === 'ready' ? 'MedGemma is loaded. Generate a constrained draft for comparison.' : 'The deterministic handoff works now. Install or load MedGemma in Device to test the optional inference adapter.'}</p><button class="button outline full-width" ${model.status.phase !== 'ready' || working ? 'disabled' : ''} data-action="model-summary">${working === 'summary' ? 'Generating…' : 'Generate research draft'}</button>${modelDraft ? `<pre class="model-output">${escape(modelDraft)}</pre>` : ''}${model.status.phase !== 'ready' ? '<button class="text-button" data-view="device">Model setup ' + icons.arrow + '</button>' : ''}</section>
       <section class="limitations-panel"><div class="eyebrow">What remains uncertain</div><ul>${a.limitations.map(l => `<li>${escape(l)}</li>`).join('')}</ul></section></aside></div>`;
   }
   function conditionCard(c: Condition): string {
@@ -134,17 +145,70 @@ export function mountApp(root: HTMLElement): void {
       <div class="reference-grid">${conditions.map(conditionCard).join('') || '<div class="empty-state"><h2>No matching teaching record</h2><p>This pack is incomplete. A missing record does not make a condition unlikely.</p></div>'}</div>
       <section class="source-register panel"><div class="panel-header"><h2>Source register</h2><span class="tiny-tag">${PACK.sources.length} SOURCES</span></div><p class="section-intro">The summaries work offline. Opening an original source requires a connection.</p><div class="source-register-list">${PACK.sources.map(s=>`<article><a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.title)} <span aria-hidden="true">↗</span></a><div>${escape(s.publisher)} · Published ${escape(s.published)} · Accessed ${escape(s.accessed)}</div><p>${escape(s.license)}</p></article>`).join('')}</div></section>`;
   }
+  function modelStorageBusy(): boolean {
+    return sourceResolving || working === 'model-remove' || Boolean(modelOperation) || ['checking', 'downloading', 'verifying'].includes(installer.status.phase);
+  }
+  function modelInstallChanged(status: InstallStatus): void {
+    const now = performance.now();
+    if (status.phase !== installerPhase || now - installerRenderAt >= 250) {
+      installerPhase = status.phase;
+      installerRenderAt = now;
+      if (view === 'device') render();
+    }
+  }
+  async function configureInstaller(): Promise<void> {
+    if (sourceResolving) return;
+    sourceResolving = true;
+    sourceError = '';
+    try {
+      const source = await resolveModelSource();
+      installer.dispose();
+      installer = createModelInstaller(source.spec);
+      modelSource = source.kind;
+      sourceConfigured = true;
+      await installer.inspect();
+    } catch {
+      sourceError = 'Could not check this installation’s model source. Refresh status to try again.';
+    } finally { sourceResolving = false; render(); }
+  }
   function device(): string {
     const p = model.status.phase;
-    const busy = ['verifying','loading','generating'].includes(p);
-    return `<div class="workspace-heading compact-heading"><div><div class="eyebrow">04 / Device & installation</div><h1>Here, on this device.</h1><p class="lead">Inspect what is available. Choose what stays.</p></div><button class="button outline" data-action="refresh-status">Refresh status</button></div>
-      <div class="device-status-grid"><section class="device-stat"><span class="tiny-label">NETWORK</span><h2>${navigator.onLine ? 'Connected' : 'Offline'}</h2><p>Connectivity is not needed for the installed reference workspace.</p></section><section class="device-stat"><span class="tiny-label">APP CACHE</span><h2>${offline.ready ? 'Available' : 'Not confirmed'}</h2><p>${offline.ready ? 'Service worker and offline cache detected.' : 'Open the built app through HTTPS or localhost, then wait for installation.'}</p></section><section class="device-stat"><span class="tiny-label">MODEL</span><h2>${p === 'ready' ? 'Loaded locally' : p === 'idle' ? 'Not loaded' : p === 'unavailable' ? 'Unavailable' : p.charAt(0).toUpperCase()+p.slice(1)}</h2><p>Reference mode remains available without a language model.</p></section></div>
-      <div class="device-grid"><section class="panel model-panel"><div class="panel-header"><div><div class="eyebrow">Optional / early preview</div><h2>Bring your MedGemma model.</h2></div><span class="model-mark">M<span>2</span></span></div><p class="section-intro">Select the official MedGemma 2 E4B <code>.litertlm</code> file from this device. Model weights are not bundled. Obtain them through the official provider and accept its terms first.</p><div class="model-requirements"><span>WebGPU browser</span><span>Large local model file</span><span>Capable device required</span></div><p class="inline-note">Low-cost phones may not have enough memory. Successful loading and clinical performance are separate questions.</p><form id="model-form"><label for="model-file">Local model file<input id="model-file" type="file" accept=".litertlm" ${busy ? 'disabled' : ''}></label>${modelFile ? `<p class="file-selected">${escape(modelFile.name)} · ${bytes(modelFile.size)}</p>` : ''}<label for="model-sha">Expected SHA-256 checksum<input id="model-sha" value="${escape(modelSha)}" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="64 hexadecimal characters from your trusted manifest" pattern="[A-Fa-f0-9]{64}" maxlength="64" ${busy ? 'disabled' : ''}></label><p class="small muted">The checksum checks the file against the value you supply. It does not establish publisher authenticity.</p><button class="button primary" type="submit" ${busy || !modelFile || !/^[a-f\d]{64}$/i.test(modelSha) ? 'disabled' : ''}>${busy ? 'Preparing local model…' : 'Verify & load model'} ${icons.arrow}</button>${p === 'ready' ? '<button type="button" class="button outline" data-action="unload">Unload model</button>' : ''}</form><div class="model-status" role="status"><span class="status-dot ${p === 'error' ? 'warning' : ''}"></span><span>${escape(model.status.message)}</span></div>${typeof model.status.progress === 'number' ? `<progress aria-label="Model preparation progress" max="1" value="${Math.min(1,Math.max(0,model.status.progress))}"></progress>` : ''}<a class="source-link" href="https://developers.google.com/edge/litert-lm/models/medgemma-2" target="_blank" rel="noopener noreferrer">Official model & runtime instructions ↗</a></section>
+    const runtimeBusy = ['verifying', 'loading', 'generating'].includes(p) || working === 'model-load';
+    const installation = installer.status;
+    const installed = installation.phase === 'installed';
+    const storageBusy = modelStorageBusy();
+    const unavailable = installation.phase === 'unavailable';
+    const partial = installation.receivedBytes > 0 && !installed;
+    const canChangeModel = sourceConfigured && !storageBusy && !runtimeBusy;
+    const freeStorage = Math.max(0, offline.quota - offline.usage);
+    const remaining = Math.max(0, MEDGEMMA.bytes - installation.receivedBytes);
+    const modelState = p === 'ready' ? 'Loaded locally' : runtimeBusy ? 'Preparing model' : installed ? 'Saved on device' : installation.phase === 'downloading' ? 'Downloading' : partial ? 'Partly downloaded' : 'Not installed';
+    return `<div class="workspace-heading compact-heading"><div><div class="eyebrow">04 / Device & installation</div><h1>Here, on this device.</h1><p class="lead">Inspect what is available. Choose what stays.</p></div><button class="button outline" data-action="refresh-status" ${sourceResolving ? 'disabled' : ''}>Refresh status</button></div>
+      <div class="device-status-grid"><section class="device-stat"><span class="tiny-label">NETWORK</span><h2>${navigator.onLine ? 'Connected' : 'Offline'}</h2><p>Connectivity is not needed for the installed reference workspace.</p></section><section class="device-stat"><span class="tiny-label">APP CACHE</span><h2>${offline.ready ? 'Available' : 'Not confirmed'}</h2><p>${offline.ready ? 'Service worker and offline cache detected.' : 'Open the built app through HTTPS or localhost, then wait for installation.'}</p></section><section class="device-stat"><span class="tiny-label">MEDGEMMA 2 E4B</span><h2>${modelState}</h2><p>${p === 'ready' ? 'Running locally in this tab.' : installed ? 'Verified file saved. Load it when you want to use it.' : 'Reference mode works while the optional model is unavailable.'}</p></section></div>
+      <div class="device-grid"><section class="panel model-panel"><div class="panel-header"><div><div class="eyebrow">Optional / early preview</div><h2>Install MedGemma 2 E4B.</h2></div><span class="model-mark">M<span>2</span></span></div>
+      <p class="section-intro">Download the official checkpoint once, then load it from this browser’s storage. Inference stays on this device.</p>
+      <div class="model-requirements"><span>${bytes(MEDGEMMA.bytes)} download</span><span>WebGPU browser</span><span>Capable device required</span></div>
+      <p class="inline-note">Loading a ${bytes(MEDGEMMA.bytes)} model needs additional memory. Low-cost phones may not have enough. Successful loading and clinical performance are separate questions.</p>
+      ${!installed ? `<div class="model-source-note">${unavailable ? `<strong>Use the official model file</strong><p><a href="${escape(MEDGEMMA.pageUrl)}" target="_blank" rel="noopener noreferrer">Download the official checkpoint on Hugging Face ↗</a> after accepting its terms, then select the file below to load it for this tab.</p>` : modelSource === 'bundled' ? `<strong>Model supplied with this installation</strong><p>This app’s server provides the pinned checkpoint. No Hugging Face token is needed here. Review the <a href="${escape(MEDGEMMA.termsUrl)}" target="_blank" rel="noopener noreferrer">model terms</a> before use.</p>` : `<strong>Get access to the official model</strong><ol><li><a href="${escape(MEDGEMMA.pageUrl)}" target="_blank" rel="noopener noreferrer">Accept terms on Hugging Face ↗</a> using your own account.</li><li><a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener noreferrer">Create a read token ↗</a> with access to this gated repository, then enter it below.</li></ol>`}</div>` : ''}
+      ${sourceError ? `<p class="inline-note model-install-error" role="alert">${escape(sourceError)}</p>` : ''}
+      ${!installed && !unavailable ? `<form id="model-download-form" class="model-download-form">${modelSource === 'huggingface' ? `<label for="model-token">Hugging Face read token<input id="model-token" type="password" maxlength="253" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="hf_…" aria-describedby="model-token-help" ${!canChangeModel ? 'disabled' : ''}></label><p id="model-token-help" class="small muted">Used only to request the model from Hugging Face. Cleared from this form when the download starts; never saved by this app. No practice-case information is sent.</p>` : ''}<button class="button primary" type="submit" ${!canChangeModel ? 'disabled' : ''}>${sourceResolving ? 'Checking model source…' : storageBusy ? installation.phase === 'verifying' ? 'Verifying model…' : modelOperation === 'import' ? 'Importing model…' : 'Downloading model…' : partial ? 'Resume download' : 'Install MedGemma'} ${icons.arrow}</button></form>` : ''}
+      <div class="model-install-status ${installation.phase === 'error' || unavailable ? 'has-error' : ''}" role="status"><span class="status-dot ${installation.phase === 'error' || unavailable ? 'warning' : ''}"></span><span>${sourceResolving ? 'Checking the available model source and saved file…' : escape(installation.message)}</span></div>
+      ${(storageBusy || partial) && installation.totalBytes > 0 ? `<div class="model-install-progress"><div class="download-counts"><span>${bytes(installation.receivedBytes)} / ${bytes(installation.totalBytes)}</span><span>${Math.round(Math.min(1, Math.max(0, installation.progress)) * 100)}%</span></div><progress aria-label="Model download progress" max="1" value="${Math.min(1, Math.max(0, installation.progress))}"></progress>${modelOperation ? `<button class="button outline" data-action="model-pause">${modelOperation === 'import' ? 'Pause import' : 'Pause download'}</button>` : ''}</div>` : ''}
+      ${!installed && !unavailable ? `<p class="small muted storage-note">${offline.quota ? `This browser reports ${bytes(freeStorage)} of free storage. ${freeStorage < remaining ? `About ${bytes(remaining)} more is needed for this file, plus working space.` : 'Storage is checked again before saving.'}` : `Allow at least ${bytes(MEDGEMMA.bytes)} of free browser storage, plus working space.`} Partial downloads stay on this device. ${modelSource === 'huggingface' ? 'Enter a read token again to resume.' : 'Resume without starting the download again.'} ${offline.persisted ? 'Browser eviction protection is enabled.' : 'The browser may clear this file when storage is low.'}</p>` : ''}
+      ${installed ? `<div class="model-installed-actions"><p class="model-saved-note">${icons.check}<span>Official checkpoint verified and saved · ${bytes(MEDGEMMA.bytes)}</span></p><div class="model-actions">${p === 'ready' ? '<button class="button outline" data-action="unload">Unload model</button>' : `<button class="button primary" data-action="model-load" ${runtimeBusy || storageBusy ? 'disabled' : ''}>${runtimeBusy ? 'Preparing local model…' : 'Load installed model'} ${icons.arrow}</button>`}<button class="button danger-text" data-action="model-remove-request" ${runtimeBusy || storageBusy ? 'disabled' : ''}>Remove downloaded model</button></div><p class="small muted">The saved file survives a normal reload. Load it once while this app’s runtime files are reachable to prepare for offline inference. Loading uses this tab’s memory and is always your choice.</p></div>` : ''}
+      ${removeModelConfirmation ? `<div class="model-remove-confirm" role="alert"><h3>Remove the saved model?</h3><p>This deletes the model file from this browser. Using it again will require another ${bytes(MEDGEMMA.bytes)} download or import.</p><div class="model-actions"><button class="button outline" data-action="model-remove-cancel" ${storageBusy ? 'disabled' : ''}>Keep model</button><button class="button danger-text" data-action="model-remove-confirm" ${storageBusy || runtimeBusy ? 'disabled' : ''}>${working === 'model-remove' ? 'Removing model…' : 'Remove model'}</button></div></div>` : ''}
+      ${partial && !storageBusy && !removeModelConfirmation ? '<button class="button danger-text" data-action="model-remove-request">Remove partial download</button>' : ''}
+      ${!installed ? `<details class="model-import"><summary>Already downloaded the model? ${icons.arrow}</summary><div class="detail-body"><p class="small">Choose the official <code>${escape(MEDGEMMA.filename)}</code> file. Its size and SHA-256 are checked against the pinned provider metadata automatically.</p><form id="model-import-form"><label for="model-file">Official model file<input id="model-file" type="file" accept=".litertlm" ${!canChangeModel ? 'disabled' : ''}></label>${modelFile ? `<p class="file-selected">${escape(modelFile.name)} · ${bytes(modelFile.size)}</p>` : ''}<button class="button outline" type="submit" ${!canChangeModel || !modelFile ? 'disabled' : ''}>${unavailable ? 'Load local model file' : 'Import model file'} ${icons.arrow}</button>${!unavailable ? `<button class="button outline" type="button" data-action="model-load-local" ${!canChangeModel || !modelFile ? 'disabled' : ''}>Load file for this tab</button>` : ''}<p class="small muted">${unavailable ? 'Persistent browser storage is unavailable. The selected official file can be loaded for this tab; you will need to select it again after a reload.' : 'Import makes a verified copy in this browser’s storage. If space is limited, Load file for this tab uses your selected file directly; you will need to select it again after a reload.'}</p></form></div></details>` : ''}
+      <div class="model-status" role="status"><span class="status-dot ${p === 'error' || p === 'unavailable' ? 'warning' : ''}"></span><span>${escape(model.status.message)}</span></div>${typeof model.status.progress === 'number' ? `<progress aria-label="Model preparation progress" max="1" value="${Math.min(1, Math.max(0, model.status.progress))}"></progress>` : ''}${p === 'ready' && !installed ? '<button class="button outline" data-action="unload">Unload model</button>' : ''}
+      <details class="model-metadata"><summary>Pinned checkpoint details ${icons.arrow}</summary><div class="detail-body"><dl><dt>File</dt><dd>${escape(MEDGEMMA.filename)}</dd><dt>Size</dt><dd>${MEDGEMMA.bytes.toLocaleString('en-US')} bytes</dd><dt>Revision</dt><dd><code>${escape(MEDGEMMA.revision)}</code></dd><dt>SHA-256</dt><dd><code>${escape(MEDGEMMA.sha256)}</code></dd></dl><a class="source-link" href="${escape(MEDGEMMA.pageUrl)}" target="_blank" rel="noopener noreferrer">Official model repository ↗</a></div></details>
+      <a class="source-link" href="https://developers.google.com/edge/litert-lm/models/medgemma-2" target="_blank" rel="noopener noreferrer">Official model & runtime instructions ↗</a></section>
       <div class="device-right"><section class="panel"><div class="panel-header"><h2>Local practice data</h2></div><p class="section-intro">Nothing is automatically uploaded. Saving is optional and stores this synthetic session in this browser. It is not encrypted by the app.</p><dl class="device-facts"><div><dt>Browser storage used</dt><dd>${bytes(offline.usage)}</dd></div><div><dt>Reported storage quota</dt><dd>${offline.quota ? bytes(offline.quota) : 'Unavailable'}</dd></div><div><dt>Eviction protection</dt><dd>${offline.persisted ? 'Persistent storage granted' : 'Not guaranteed'}</dd></div><div><dt>Saved practice session</dt><dd>${savedAvailable ? 'Available' : 'None detected'}</dd></div></dl><div class="stack-buttons"><button class="button outline" data-action="save">Save this practice session</button><button class="button outline" data-action="restore" ${!savedAvailable ? 'disabled' : ''}>Restore saved session</button><button class="button danger-text" data-action="delete">Delete saved practice data</button></div><p class="small muted">Browser storage can be cleared or evicted. Keep an exported copy when needed.</p></section>
       <section class="panel"><div class="panel-header"><h2>Install & take offline</h2></div><p class="section-intro">Serve this app through HTTPS or a local server. Once the app cache is ready, use your browser’s install or “Add to Home Screen” option.</p><button class="button outline full-width" data-action="install" ${!pendingInstall ? 'disabled' : ''}>${pendingInstall ? 'Install this app' : 'Use browser install menu'}</button><p class="small muted">Copying files to a phone alone does not install a PWA. See the deployment documentation for local distribution.</p></section></div></div>
       <section class="panel benchmark-panel"><div class="panel-header"><div><div class="eyebrow">Measure this environment</div><h2>Reference engine benchmark</h2></div><button class="button outline" data-action="benchmark" ${working ? 'disabled' : ''}>${working === 'benchmark' ? 'Measuring…' : 'Run local benchmark'} ${icons.arrow}</button></div><p class="section-intro">Measures software work on this device. It does not measure diagnostic accuracy, model inference speed, energy use, or clinical safety.</p>${benchmarkResult ? `<pre class="benchmark-result">${escape(JSON.stringify(benchmarkResult,null,2))}</pre>` : '<div class="benchmark-empty"><span>No measurement yet.</span><span class="small muted">Results stay in this tab.</span></div>'}</section>`;
   }
   function render(): void {
+    // Retain the password input node, never its value in app state or HTML.
+    const tokenInput = root.querySelector<HTMLInputElement>('#model-token');
     const focused = document.activeElement instanceof HTMLElement && root.contains(document.activeElement) ? document.activeElement.id : '';
     const selection = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
     const openDetails = Array.from(root.querySelectorAll('details[open]')).map(el=> el.querySelector('summary')?.textContent ?? '');
@@ -152,11 +216,16 @@ export function mountApp(root: HTMLElement): void {
     const labels = translations[session.locale];
     root.innerHTML = `<a class="skip-link" href="#workspace">Skip to workspace</a><div class="app-shell"><header class="app-header"><a href="#" class="brand" data-action="home" aria-label="DocInABox home"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>Doc<span class="brand-light">InA</span>Box<span class="brand-period">.</span></span></a><div class="header-right"><span class="header-status"><span class="status-dot ${navigator.onLine ? '' : 'offline'}"></span>${navigator.onLine ? 'Local workspace' : 'Working offline'}</span><label class="language-select"><span class="sr-only">Interface language</span><select id="locale"><option value="en" ${session.locale==='en'?'selected':''}>EN</option><option value="ar" ${session.locale==='ar'?'selected':''}>العربية · draft</option></select></label><span class="version-tag">v0.1</span></div></header>
       <div class="research-banner"><span class="research-label">RESEARCH ONLY</span><p>Synthetic cases only. Not validated for diagnosis, treatment, or patient care.</p><span class="banner-code">PROTOTYPE 001</span></div>
-      <nav class="main-nav" aria-label="Workspace"><div>${(['interview','clinical','reference','device'] as const).map((v,i)=>`<button data-view="${v}" class="nav-item ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon">${icons[v==='interview'?'conversation':v==='clinical'?'shield':v==='reference'?'book':'device']}</span>${escape(labels[v])}<span class="nav-number">0${i+1}</span></button>`).join('')}</div><span class="nav-caption">No account. No cloud inference.</span></nav>
+      <nav class="main-nav" aria-label="Workspace"><div>${(['interview','clinical','reference','device'] as const).map((v,i)=>`<button data-view="${v}" class="nav-item ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon">${icons[v==='interview'?'conversation':v==='clinical'?'shield':v==='reference'?'book':'device']}</span>${escape(labels[v])}<span class="nav-number">0${i+1}</span></button>`).join('')}</div><span class="nav-caption">Practice data stays local.</span></nav>
       ${session.locale==='ar'?'<div class="translation-notice" lang="ar" dir="rtl">ترجمة تجريبية غير مراجعة. المراجع والتفاصيل السريرية باللغة الإنجليزية. <span lang="en" dir="ltr">Draft Arabic interface; not clinically validated.</span></div>':''}
       <main id="workspace" tabindex="-1">${view==='interview'?interview(a):view==='clinical'?clinical(a):view==='reference'?reference():device()}</main>
       <footer class="app-footer"><div><span class="footer-mark">+</span><span>Medical intelligence.<br><strong>Designed to stay local.</strong></span></div><p>Independent research summaries. Sources include CDC.<br>Original information is available free at cdc.gov. No endorsement by CDC, HHS, or the U.S. Government.</p><span class="footer-version">UNVALIDATED<br>RESEARCH BUILD</span></footer></div><div class="toast ${toast?'visible':''}" role="status" aria-live="polite">${escape(toast)}</div>`;
     for (const d of root.querySelectorAll('details')) if (openDetails.includes(d.querySelector('summary')?.textContent ?? '')) d.open = true;
+    const tokenPlaceholder = root.querySelector<HTMLInputElement>('#model-token');
+    if (tokenInput && tokenPlaceholder) {
+      tokenInput.disabled = tokenPlaceholder.disabled;
+      tokenPlaceholder.replaceWith(tokenInput);
+    }
     const fileInput = root.querySelector<HTMLInputElement>('#model-file');
     if (modelFile && fileInput) {
       try { const transfer = new DataTransfer(); transfer.items.add(modelFile); fileInput.files = transfer.files; } catch { /* The selected File is retained separately when browser assignment is unavailable. */ }
@@ -171,6 +240,26 @@ export function mountApp(root: HTMLElement): void {
   }
   async function refreshStatus(): Promise<void> {
     try { offline = await getOfflineStatus(); } catch { /* Storage can be denied; reference mode still works. */ }
+  }
+  async function requestModelPersistence(): Promise<void> {
+    // Ask only after an explicit install/import action. Denial does not prevent use.
+    try { await navigator.storage?.persist?.(); } catch { /* Best effort; the eviction note reports the actual result. */ }
+    await refreshStatus();
+    if (view === 'device') render();
+  }
+  function selectedModelIsOfficial(): boolean {
+    if (!modelFile) { announce('Choose the official MedGemma model file.'); return false; }
+    if (modelFile.size !== MEDGEMMA.bytes) {
+      announce(`The selected file does not match the official ${bytes(MEDGEMMA.bytes)} MedGemma checkpoint. Choose ${MEDGEMMA.filename}.`);
+      return false;
+    }
+    return true;
+  }
+  async function loadSelectedModel(): Promise<void> {
+    if (modelStorageBusy() || working || ['verifying', 'loading', 'generating'].includes(model.status.phase) || !selectedModelIsOfficial()) return;
+    working = 'model-load'; render();
+    try { await model.initialize(modelFile!, MEDGEMMA.sha256, () => render()); }
+    finally { working = ''; render(); }
   }
   async function action(name: string, target: HTMLElement): Promise<void> {
     if (name === 'new') { setSession(createSession()); selectedQuestion = null; view='interview'; render(); return; }
@@ -187,9 +276,33 @@ export function mountApp(root: HTMLElement): void {
     }
     if (name === 'copy') { await navigator.clipboard.writeText(report || renderHandoff(session,analyze(session))); announce('Synthetic handoff copied to your clipboard.'); return; }
     if (name === 'reset-report') { report=''; reportEdited=false; render(); return; }
-    if (name === 'refresh-status') { await refreshStatus(); render(); return; }
+    if (name === 'refresh-status') { await refreshStatus(); if (!sourceConfigured) await configureInstaller(); else { await installer.inspect(); sourceError=''; } render(); return; }
     if (name === 'benchmark') { working='benchmark'; render(); try { benchmarkResult=await benchmark(); } finally { working=''; render(); } return; }
     if (name === 'unload') { model.dispose(); modelDraft=''; render(); return; }
+    if (name === 'model-pause') { installer.pause(); return; }
+    if (name === 'model-load-local') { await loadSelectedModel(); return; }
+    if (name === 'model-remove-request') { removeModelConfirmation=true; render(); return; }
+    if (name === 'model-remove-cancel') { removeModelConfirmation=false; render(); return; }
+    if (name === 'model-remove-confirm') {
+      if (modelStorageBusy() || working === 'model-load' || ['verifying', 'loading', 'generating'].includes(model.status.phase)) return;
+      working='model-remove'; model.dispose(); modelDraft=''; render();
+      try {
+        await installer.remove();
+        removeModelConfirmation=false; modelFile=null;
+        await refreshStatus(); announce('Downloaded model removed from this browser.');
+      } finally { working=''; render(); }
+      return;
+    }
+    if (name === 'model-load') {
+      if (modelStorageBusy() || working) return;
+      working='model-load'; render();
+      try {
+        const file=await installer.getFile();
+        if (!file) { await installer.inspect(); throw new Error('The saved model file is no longer available. Install or import it again.'); }
+        await model.initialize(file, MEDGEMMA.sha256, () => render());
+      } finally { working=''; render(); }
+      return;
+    }
     if (name === 'model-summary') {
       const requestedRevision = sessionRevision;
       const requestedSession = session;
@@ -234,13 +347,41 @@ export function mountApp(root: HTMLElement): void {
     if(target.id==='reference-search') { search=target.value.slice(0,500); render(); }
     else if(target.id==='chief-complaint') { setSession({...session,chiefComplaint:target.value.slice(0,2000)}); render(); }
     else if(target.id==='handoff') { report=target.value.slice(0,20000); reportEdited=true; }
-    else if(target.id==='model-sha') { modelSha=target.value.trim().slice(0,64); render(); }
   });
   root.addEventListener('submit', event => {
-    if(!(event.target instanceof HTMLFormElement) || event.target.id!=='model-form') return;
+    if (!(event.target instanceof HTMLFormElement) || !['model-download-form', 'model-import-form'].includes(event.target.id)) return;
     event.preventDefault();
-    if(!modelFile || !/^[a-f\d]{64}$/i.test(modelSha)) { announce('Choose a model file and enter its expected SHA-256 checksum.'); return; }
-    void model.initialize(modelFile,modelSha,()=>render()).then(()=>render()).catch(error=>announce(`Model initialization failed. Reference mode is still available. ${error instanceof Error?error.message:''}`));
+    if (!sourceConfigured || modelStorageBusy() || ['verifying', 'loading', 'generating'].includes(model.status.phase)) return;
+    if (event.target.id === 'model-download-form') {
+      const field = root.querySelector<HTMLInputElement>('#model-token');
+      let token = modelSource === 'huggingface' ? field?.value.trim() ?? '' : '';
+      if (field) field.value = '';
+      if (modelSource === 'huggingface' && !token) { announce('Accept the model terms on Hugging Face, then enter a read token with access to the model.'); return; }
+      modelOperation = 'download';
+      void requestModelPersistence();
+      const download = installer.download(token, modelInstallChanged);
+      token = '';
+      render();
+      void download.then(async () => {
+        await refreshStatus();
+        if (installer.status.phase === 'installed') announce('MedGemma is verified and saved. Choose Load installed model when you are ready.');
+      }).catch(error => announce(error instanceof Error ? error.message : 'The model download could not finish. You can retry or import the official file.'))
+        .finally(() => { modelOperation = ''; render(); });
+      return;
+    }
+    if (!selectedModelIsOfficial()) return;
+    if (installer.status.phase === 'unavailable') {
+      void loadSelectedModel().catch(error => announce(`Model loading failed. ${error instanceof Error ? error.message : 'Reference mode is still available.'}`));
+      return;
+    }
+    modelOperation = 'import';
+    void requestModelPersistence();
+    void installer.importFile(modelFile!, modelInstallChanged).then(async () => {
+      await refreshStatus();
+      if (installer.status.phase === 'installed') { modelFile = null; announce('Official model verified and saved. Choose Load installed model when you are ready.'); }
+    }).catch(error => announce(error instanceof Error ? error.message : 'The model could not be imported.'))
+      .finally(() => { modelOperation = ''; render(); });
+    render();
   });
   window.addEventListener('online',()=>render());
   window.addEventListener('offline',()=>render());
@@ -248,5 +389,5 @@ export function mountApp(root: HTMLElement): void {
   navigator.serviceWorker?.addEventListener('controllerchange',()=>{void refreshStatus().then(()=>render());});
   window.addEventListener('offline-status-changed',()=>{void refreshStatus().then(()=>render());});
   render();
-  void Promise.all([refreshStatus(),restoreSession().then(saved=>{savedAvailable=Boolean(saved);}).catch(()=>{})]).then(()=>render());
+  void Promise.all([configureInstaller(),refreshStatus(),restoreSession().then(saved=>{savedAvailable=Boolean(saved);}).catch(()=>{})]).then(()=>render());
 }

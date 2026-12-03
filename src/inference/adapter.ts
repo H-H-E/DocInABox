@@ -117,7 +117,7 @@ class LocalModelAdapter implements InferenceAdapter {
       if (!file.name.toLowerCase().endsWith('.litertlm')) throw new Error('Select a local .litertlm model file.');
       if (file.size === 0 || file.size > 10 * 1024 ** 3) throw new Error('Model size must be between 1 byte and 10 GiB.');
       const runtimeBase = new URL('runtime/', new URL(import.meta.env.BASE_URL, document.baseURI)).href;
-      this.setStatus({ phase: 'verifying', message: 'Checking the model against your supplied SHA-256 digest…', progress: 0 });
+      this.setStatus({ phase: 'verifying', message: 'Checking the model against the pinned checkpoint digest…', progress: 0 });
       this.startWorker();
       await this.request({ id: ++this.requestId, type: 'initialize', file, expectedSha256: digest, runtimeBase }, 5 * 60_000);
     } catch (error) {

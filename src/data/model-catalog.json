@@ -1,0 +1,11 @@
+{
+  "id": "medgemma-2-e4b",
+  "repository": "litert-community/medgemma-2-e4b-it-litert-lm",
+  "revision": "077ef7b1dcf9f25bc846966d45fbe7f9264a3ddc",
+  "filename": "medgemma-2-e4b-it.litertlm",
+  "bytes": 4692606976,
+  "sha256": "559f7104cf562b26d201019879ab3f122b5566817915bdb3b86099c3e6f4d793",
+  "downloadUrl": "https://huggingface.co/litert-community/medgemma-2-e4b-it-litert-lm/resolve/077ef7b1dcf9f25bc846966d45fbe7f9264a3ddc/medgemma-2-e4b-it.litertlm",
+  "pageUrl": "https://huggingface.co/litert-community/medgemma-2-e4b-it-litert-lm",
+  "termsUrl": "https://developers.google.com/health-ai-developer-foundations/terms"
+}

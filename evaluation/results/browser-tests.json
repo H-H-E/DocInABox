@@ -113,12 +113,7 @@
     "updateSourceMethod": "patch",
     "version": "1.65.2",
     "workers": 1,
-    "webServer": {
-      "command": "node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173",
-      "url": "http://127.0.0.1:4173",
-      "reuseExistingServer": true,
-      "timeout": 30000
-    }
+    "webServer": null
   },
   "suites": [
     {
@@ -143,12 +138,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1902,
+                  "duration": 1833,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T21:08:25.739Z",
+                  "startTime": "2026-12-03T21:40:15.458Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -158,7 +153,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-f632c141b91474206c70",
           "file": "app.spec.ts",
-          "line": 4,
+          "line": 6,
           "column": 1
         },
         {
@@ -177,12 +172,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1246,
+                  "duration": 1485,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T21:08:27.803Z",
+                  "startTime": "2026-12-03T21:40:17.410Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -192,7 +187,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-9a83f163b24526f7a4bd",
           "file": "app.spec.ts",
-          "line": 25,
+          "line": 27,
           "column": 1
         },
         {
@@ -211,12 +206,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1121,
+                  "duration": 1454,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T21:08:29.067Z",
+                  "startTime": "2026-12-03T21:40:18.911Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -226,7 +221,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-2b6115980a908ba17cb0",
           "file": "app.spec.ts",
-          "line": 47,
+          "line": 49,
           "column": 1
         },
         {
@@ -245,12 +240,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 647,
+                  "duration": 746,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T21:08:30.203Z",
+                  "startTime": "2026-12-03T21:40:20.379Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -260,7 +255,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-f16b17fc9f8968b50e73",
           "file": "app.spec.ts",
-          "line": 67,
+          "line": 69,
           "column": 1
         },
         {
@@ -279,12 +274,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1224,
+                  "duration": 2005,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T21:08:30.863Z",
+                  "startTime": "2026-12-03T21:40:21.151Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -294,11 +289,131 @@
           ],
           "id": "c31ff144dc4fee3acd0a-dfbe230c3b8043722aee",
           "file": "app.spec.ts",
-          "line": 80,
+          "line": 82,
           "column": 1
-        },
+        }
+      ],
+      "suites": [
         {
-          "title": "an invalid local model never removes deterministic reference functionality",
+          "title": "the pinned MedGemma installer",
+          "file": "app.spec.ts",
+          "line": 104,
+          "column": 6,
+          "specs": [
+            {
+              "title": "wrong-size files are rejected by import and direct loading while reference mode remains usable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1470,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T21:40:23.167Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-6f27fd9529b4f59436b5",
+              "file": "app.spec.ts",
+              "line": 108,
+              "column": 3
+            },
+            {
+              "title": "invalid and denied tokens are cleared, never persisted, and never disable reference mode",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2026,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T21:40:24.644Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-528113e2674b67ee8b67",
+              "file": "app.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "a supplied checkpoint uses the fixed app path and ignores a malicious manifest URL",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 663,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T21:40:26.678Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-d172a619a0cc21d4b240",
+              "file": "app.spec.ts",
+              "line": 221,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "model-installer.spec.ts",
+      "file": "model-installer.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "production worker verifies a synthetic checkpoint and retains closed files across tabs and reloads",
           "ok": true,
           "tags": [],
           "tests": [
@@ -313,12 +428,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 859,
+                  "duration": 627,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T21:08:32.097Z",
+                  "startTime": "2026-12-03T21:40:27.510Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -326,9 +441,281 @@
               "status": "expected"
             }
           ],
-          "id": "c31ff144dc4fee3acd0a-b90042a1b6ae6aed5903",
-          "file": "app.spec.ts",
-          "line": 97,
+          "id": "2fcaf0591f3f8fd79461-c4d9bfcd7535b132c907",
+          "file": "model-installer.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "paused bytes survive reload and resume with an exact HTTP Range request",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 780,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:40:28.147Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fcaf0591f3f8fd79461-29c3586d264819e0ed64",
+          "file": "model-installer.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "an ignored Range response replaces the partial file and restarts the streaming digest",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:40:28.938Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fcaf0591f3f8fd79461-fec0b9a34249217eb727",
+          "file": "model-installer.spec.ts",
+          "line": 135,
+          "column": 1
+        },
+        {
+          "title": "a malformed resumed range cannot append bytes or publish an installed marker",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 818,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:40:29.667Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fcaf0591f3f8fd79461-eabaec6aa0e648859ed4",
+          "file": "model-installer.spec.ts",
+          "line": 147,
+          "column": 1
+        },
+        {
+          "title": "checksum corruption is discarded and never becomes an installed model",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 336,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:40:30.496Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fcaf0591f3f8fd79461-75f9856fe8632f946012",
+          "file": "model-installer.spec.ts",
+          "line": 166,
+          "column": 1
+        },
+        {
+          "title": "resume rehashes a saved prefix and rejects a modified partial file",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 782,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:40:30.842Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fcaf0591f3f8fd79461-bbdf3bc743c510e71e09",
+          "file": "model-installer.spec.ts",
+          "line": 178,
+          "column": 1
+        },
+        {
+          "title": "same-origin checkpoint provisioning sends no token and uses the same integrity boundary",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:40:31.633Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fcaf0591f3f8fd79461-d76322ae44b3875b70f3",
+          "file": "model-installer.spec.ts",
+          "line": 191,
+          "column": 1
+        },
+        {
+          "title": "a local synthetic file is streamed into OPFS, verified, and retained",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5283,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:40:32.053Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fcaf0591f3f8fd79461-7ce5ddc597762b139bc3",
+          "file": "model-installer.spec.ts",
+          "line": 209,
+          "column": 1
+        },
+        {
+          "title": "a second tab cannot change a model while another tab holds the download lock",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1488,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:40:37.345Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fcaf0591f3f8fd79461-1d0442e13ddc984109e9",
+          "file": "model-installer.spec.ts",
+          "line": 219,
           "column": 1
         }
       ]
@@ -336,9 +723,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-03T21:08:24.773Z",
-    "duration": 8246.023,
-    "expected": 6,
+    "startTime": "2026-12-03T21:40:13.129Z",
+    "duration": 25807.988999999998,
+    "expected": 17,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

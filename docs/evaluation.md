@@ -11,6 +11,7 @@ The test command checks rule precedence, all six emergency flags, conflicts and 
 ```sh
 npm ci
 npm test
+npm run test:provision
 npm run build
 npm run evaluate
 npm run bench
@@ -20,6 +21,8 @@ npm run test:browser
 ```
 
 Browser tests run the production build rather than the dev server, because offline caching and deployment CSP need to be tested. For an already installed Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its absolute executable path. Container launch arguments can be provided as a JSON array through `PLAYWRIGHT_CONTAINER_ARGS`; they are used only by the test runner, not the app.
+
+The model installer has a separate production-built browser harness that uses small synthetic binary fixtures with known hashes. It exercises the real dedicated worker and OPFS store, including saved-file recovery after reload, pause/resume, rejected corruption and provider errors. These fixture transfers do not load MedGemma or measure a multi-gigabyte authenticated download. The Python provisioner tests use local in-memory responses and temporary directories to verify range handling, redirect credential stripping and publication only after size/hash checks. They require Python 3.8+ and make no network requests.
 
 ## Generated outputs
 

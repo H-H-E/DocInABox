@@ -41,3 +41,52 @@
   .question-content h2{font-size:24px}
   .answer-button strong{font-size:11px}
 }
+
+/* The model installer keeps file storage and runtime loading visibly separate. */
+.model-source-note{margin:24px 0 20px;padding:18px 20px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.model-source-note strong{display:block;font-size:14px;line-height:1.5}
+.model-source-note ol{padding-left:19px;margin:11px 0 0;display:grid;gap:9px}
+.model-source-note li,.model-source-note p{font-size:13px;line-height:1.65}
+.model-source-note p{margin:8px 0 0}
+.model-source-note a{text-underline-offset:3px;color:var(--teal)}
+.model-download-form{display:grid;gap:12px;margin:18px 0}
+.model-download-form label,.model-import label{display:grid;gap:9px;font-size:13px;font-weight:600}
+.model-download-form input[type=password]{width:100%;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;font-weight:400}
+.model-download-form input:disabled{background:#f3f3ee;color:var(--muted)}
+.model-download-form .button{justify-self:start;margin-top:3px}
+.model-download-form p{margin:0;line-height:1.65;font-weight:400}
+.model-install-status{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;margin:20px 0 12px;background:#edf2ed;border:1px solid #dfe8df;border-radius:7px;font-size:13px;line-height:1.65}
+.model-install-status .status-dot{flex:0 0 auto;margin-top:6px}
+.model-install-status.has-error,.model-install-error{background:#f9f1e6;border-color:#e9d9c3}
+.model-install-progress{margin:0 0 16px}
+.download-counts{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.model-install-progress progress{display:block;width:100%;margin:9px 0 15px}
+.storage-note{line-height:1.7;margin:16px 0}
+.model-installed-actions{margin:18px 0 20px}
+.model-saved-note{display:flex;gap:9px;align-items:center;font-size:13px;line-height:1.5;color:var(--teal)}
+.model-saved-note svg{width:20px;height:20px;flex:0 0 auto}
+.model-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 12px}
+.model-remove-confirm{margin:20px 0;padding:18px 20px;border:1px solid #dec7b1;border-radius:8px;background:#fbf4e9}
+.model-remove-confirm h3{font-size:15px;margin:0 0 8px}
+.model-remove-confirm p{font-size:13px;line-height:1.7;margin:0}
+.model-remove-confirm .model-actions{margin-bottom:0}
+.model-import,.model-metadata{margin:20px 0;border-top:1px solid var(--line)}
+.model-import summary,.model-metadata summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 0;cursor:pointer;font-size:13px;font-weight:600;list-style:none}
+.model-import summary::-webkit-details-marker,.model-metadata summary::-webkit-details-marker,.model-import summary::after,.model-metadata summary::after{display:none}
+.model-import summary svg,.model-metadata summary svg{width:19px;height:19px;flex:0 0 auto;transition:transform .15s}
+.model-import[open] summary svg,.model-metadata[open] summary svg{transform:rotate(90deg)}
+.model-import .detail-body,.model-metadata .detail-body{padding:0 0 16px}
+.model-import .detail-body>p{margin:0 0 16px;line-height:1.7}
+.model-import form{display:grid;gap:13px}
+.model-import form .button{justify-self:start}
+.model-import form p{margin:0;line-height:1.65}
+.model-import code,.model-metadata code{overflow-wrap:anywhere;word-break:break-word}
+.model-metadata dl{font-size:12px;line-height:1.7;display:grid;gap:4px;margin:0 0 14px}
+.model-metadata dt{font-weight:600;color:var(--muted);margin-top:8px}
+.model-metadata dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+  .model-source-note,.model-remove-confirm{padding:16px}
+  .model-download-form .button,.model-actions .button{width:100%;justify-content:center}
+  .model-actions{gap:8px}
+  .model-download-form input[type=password]{font-size:16px}
+}

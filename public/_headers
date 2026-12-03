@@ -4,7 +4,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: https://huggingface.co https://cdn-lfs.hf.co https://cdn-lfs-us-1.hf.co https://cdn-lfs-eu-1.hf.co https://cas-bridge.xethub.hf.co https://cas-bridge.xethub-eu.hf.co https://cas-server.xethub.hf.co https://cas-server.xethub-eu.hf.co https://transfer.xethub.hf.co https://transfer.xethub-eu.hf.co https://aws.cdn.hf.co https://us.aws.cdn.hf.co https://us-east-1.aws.cdn.hf.co https://us-west-2.aws.cdn.hf.co https://eu-west-3.aws.cdn.hf.co https://ap-southeast-1.aws.cdn.hf.co https://us.gcp.cdn.hf.co https://us-east1.us.gcp.cdn.hf.co https://us-central1.us.gcp.cdn.hf.co https://us-west4.us.gcp.cdn.hf.co https://europe-west4.us.gcp.cdn.hf.co https://asia-southeast1.us.gcp.cdn.hf.co https://s3.us-east-1.amazonaws.com https://s3.eu-west-3.amazonaws.com; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
 /sw.js
   Cache-Control: no-cache
 /index.html

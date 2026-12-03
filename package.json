@@ -10,13 +10,15 @@
     "typecheck": "tsc --noEmit",
     "ingest": "node scripts/ingest.mjs",
     "prepare:runtime": "node scripts/prepare-runtime.mjs",
+    "provision:model": "python3 scripts/provision-model.py",
     "build": "npm run ingest && npm run prepare:runtime && tsc --noEmit && vite build && node scripts/build-offline.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --import tsx --test tests/*.test.ts",
+    "test:provision": "python3 -B tests/provision-model.test.py",
     "test:browser": "playwright test",
     "evaluate": "node --import tsx scripts/evaluate.ts",
     "bench": "node --import tsx scripts/benchmark.ts",
-    "check": "npm run test && npm run build && npm run evaluate"
+    "check": "npm run test && npm run test:provision && npm run build && npm run evaluate"
   },
   "dependencies": {
     "@litert-lm/core": "0.20.1",
